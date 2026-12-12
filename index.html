@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Viettel Lệ Thủy – Đồng hành chuyển đổi số</title>
+<meta name="claude:search" content="Website giới thiệu dịch vụ viễn thông, internet, truyền hình và chuyển đổi số của chi nhánh Viettel Lệ Thủy. Có gói cước di động có lọc, tìm cửa hàng gần bạn, tin tức và form nhận tư vấn. Giao diện đỏ – hồng nhạt – đen, lấy cảm hứng từ trang Viettel cấp tỉnh.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<style>
+:root{--red:#EE0033;--pink:#FFF0F3;--pink2:#FFE4E9;--ink:#111827;--line:#E5E7EB;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:120px;scroll-behavior:smooth}
+body{font-family:'Be Vietnam Pro',Inter,system-ui,sans-serif;color:var(--ink);background:#fff;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#111827;z-index:60}
+.btn{display:inline-flex;align-items:center;gap:.4rem;border-radius:999px;font-weight:600;padding:.6rem 1.2rem;background:var(--red);color:#fff;transition:.2s;border:0;cursor:pointer}
+.btn:hover{background:#c8002b}
+.btn-o{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn-o:hover{background:var(--pink);color:var(--red)}
+.card{background:#fff;border:1px solid var(--line);border-radius:1rem}
+.ico{width:48px;height:48px;border-radius:.75rem;background:var(--pink2);color:var(--red);display:flex;align-items:center;justify-content:center;flex:none}
+.pill{border-radius:999px;border:1px solid var(--line);padding:.4rem 1rem;font-size:.875rem;background:#fff;cursor:pointer}
+.pill.on{background:var(--red);color:#fff;border-color:var(--red)}
+.inp{width:100%;border:1px solid var(--line);border-radius:.75rem;padding:.65rem .9rem;background:#fff;font:inherit}
+.inp:focus{outline:2px solid var(--red);outline-offset:-1px}
+.ul{display:inline-block;border-bottom:3px solid var(--red);padding-bottom:4px}
+.view{display:none}.view.on{display:block}
+.err{color:var(--red);font-size:.8rem;margin-top:2px;display:none}
+a{cursor:pointer}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="sticky top-0 z-50" style="top:env(safe-area-inset-top,0px)">
+  <div class="bg-[#111827] text-white text-xs">
+    <div class="max-w-7xl mx-auto px-4 py-1.5 flex justify-between gap-2">
+      <span>CSKH <b>0362 416 888</b> | Hotline <b>0969 773 775</b></span>
+      <span class="space-x-4"><a onclick="go('home','about')">Giới thiệu</a><a onclick="go('home','contact')">Hỏi đáp</a></span>
+    </div>
+  </div>
+  <div class="bg-white shadow-sm relative">
+    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+      <a onclick="go('home')" class="flex items-center gap-2 font-extrabold text-[#EE0033] text-lg tracking-tight">
+        <span class="w-9 h-9 rounded-full bg-[#EE0033] text-white flex items-center justify-center"><i data-lucide="signal" class="w-5 h-5"></i></span>VIETTEL LỆ THỦY</a>
+      <nav class="hidden lg:flex items-center gap-1 text-sm font-medium">
+        <button onclick="toggleMega()" class="px-3 py-2 rounded-full hover:bg-[#FFF0F3] flex items-center gap-1.5"><i data-lucide="layout-grid" class="w-4 h-4 text-[#EE0033]"></i>Sản phẩm, dịch vụ<i data-lucide="chevron-down" class="w-4 h-4"></i></button>
+        <a onclick="go('home','stores')" class="px-3 py-2 rounded-full hover:bg-[#FFF0F3] flex items-center gap-1.5"><i data-lucide="store" class="w-4 h-4 text-[#EE0033]"></i>Cửa hàng</a>
+        <a onclick="go('home','news')" class="px-3 py-2 rounded-full hover:bg-[#FFF0F3] flex items-center gap-1.5"><i data-lucide="newspaper" class="w-4 h-4 text-[#EE0033]"></i>Tin tức</a>
+        <a onclick="go('home','tools')" class="px-3 py-2 rounded-full hover:bg-[#FFF0F3] flex items-center gap-1.5"><i data-lucide="wrench" class="w-4 h-4 text-[#EE0033]"></i>Tiện ích</a>
+        <a onclick="go('home','contact')" class="px-3 py-2 rounded-full hover:bg-[#FFF0F3] flex items-center gap-1.5"><i data-lucide="message-circle" class="w-4 h-4 text-[#EE0033]"></i>Liên hệ</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <a href="tel:0969773775" class="btn hidden sm:inline-flex"><i data-lucide="phone" class="w-4 h-4"></i>0969 773 775</a>
+        <button class="w-10 h-10 rounded-full border border-[#E5E7EB] flex items-center justify-center" aria-label="Tài khoản"><i data-lucide="user" class="w-5 h-5"></i></button>
+        <button class="lg:hidden w-10 h-10 rounded-full border border-[#E5E7EB] flex items-center justify-center" onclick="toggleMega()" aria-label="Menu"><i data-lucide="menu" class="w-5 h-5"></i></button>
+      </div>
+    </div>
+    <div id="mega" class="hidden absolute left-0 right-0 top-full bg-white border-t border-[#E5E7EB] shadow-xl max-h-[75vh] overflow-auto">
+      <div class="max-w-7xl mx-auto px-4 py-5">
+        <div id="megaGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-2"></div>
+        <div class="lg:hidden mt-3 flex flex-wrap gap-2 text-sm"><a class="pill" onclick="go('home','stores')">Cửa hàng</a><a class="pill" onclick="go('home','news')">Tin tức</a><a class="pill" onclick="go('home','tools')">Tiện ích</a><a class="pill" onclick="go('home','contact')">Liên hệ</a></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- HOME VIEW -->
+<div id="v-home" class="view on">
+  <section class="relative overflow-hidden" style="background:linear-gradient(180deg,#FFE4E9 0%,#FFF0F3 45%,#fff 100%)">
+    <div class="max-w-7xl mx-auto px-4 pt-12 pb-44 md:pb-52 relative z-10">
+      <span class="inline-flex items-center gap-1.5 bg-white border border-[#E5E7EB] rounded-full px-3 py-1 text-sm font-semibold"><i data-lucide="map-pin" class="w-4 h-4 text-[#EE0033]"></i>Viettel Lệ Thủy</span>
+      <h1 class="mt-5 text-4xl md:text-6xl font-extrabold leading-tight max-w-3xl">Đồng hành <span class="text-[#EE0033]">chuyển đổi số</span> cùng Lệ Thủy</h1>
+      <p class="mt-4 text-gray-600 max-w-2xl md:text-lg">Từ phố thị Kiến Giang đến các xã ven sông, vùng cát và miền núi phía Tây, Viettel Lệ Thủy mang sóng 4G/5G, cáp quang và giải pháp số đến từng hộ gia đình, trường học, trạm y tế và doanh nghiệp.</p>
+      <div class="mt-8 grid md:grid-cols-[minmax(0,26rem)_1fr] gap-5 items-center">
+        <div class="bg-white border-2 border-[#111827] rounded-2xl p-5 shadow-[6px_6px_0_#111827]">
+          <div class="flex items-center gap-2 text-[#EE0033] font-bold"><i data-lucide="sparkles" class="w-5 h-5"></i>Gợi ý cho bạn</div>
+          <p class="mt-1 text-gray-600 text-sm">Trả lời 3 câu, Viettel gợi ý dịch vụ hợp với bạn</p>
+          <button class="btn mt-4" onclick="openQuiz()"><i data-lucide="arrow-right" class="w-4 h-4"></i>Bắt đầu</button>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <button class="btn btn-o" onclick="go('plans')"><i data-lucide="smartphone" class="w-4 h-4 text-[#EE0033]"></i>Xem gói cước</button>
+          <button class="btn btn-o" onclick="go('home','stores')"><i data-lucide="map-pin" class="w-4 h-4 text-[#EE0033]"></i>Viettel gần bạn</button>
+        </div>
+      </div>
+    </div>
+    <svg class="absolute bottom-0 left-0 w-full h-40 md:h-52" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 120 Q180 40 360 110 T720 90 T1080 120 T1440 70 V220 H0Z" fill="#FFE4E9"/>
+      <path d="M0 160 Q240 90 480 150 T960 140 T1440 130 V220 H0Z" fill="#F7A1B3"/>
+      <path d="M0 190 Q300 140 600 180 T1200 170 T1440 180 V220 H0Z" fill="#EE0033"/>
+      <path d="M0 210 Q360 180 720 205 T1440 200 V220 H0Z" fill="#111827"/>
+    </svg>
+    <div class="max-w-7xl mx-auto px-4 relative z-10 -mt-24 md:-mt-28 pb-10">
+      <div class="bg-white card shadow-lg grid grid-cols-2 lg:grid-cols-4 divide-[#E5E7EB] [&>div]:p-4 [&>div]:flex [&>div]:items-center [&>div]:gap-3">
+        <div><span class="ico"><i data-lucide="map"></i></span><p class="text-sm"><b class="block text-xl">7 xã</b>· 30 khu vực</p></div>
+        <div><span class="ico"><i data-lucide="store"></i></span><p class="text-sm"><b class="block text-xl">1</b>cửa hàng trực tiếp</p></div>
+        <div><span class="ico"><i data-lucide="headset"></i></span><p class="text-sm"><b class="block text-xl">30</b>điểm hỗ trợ</p></div>
+        <div><span class="ico"><i data-lucide="radio-tower"></i></span><p class="text-sm"><b class="block text-xl">100</b>điểm cung cấp</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="py-14"><div class="max-w-7xl mx-auto px-4">
+    <h2 class="text-3xl font-extrabold"><span class="ul">Sản phẩm, dịch vụ</span></h2>
+    <div id="svcGrid" class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+  </div></section>
+
+  <section id="stores" class="py-14 bg-[#F8F9FA]"><div class="max-w-7xl mx-auto px-4">
+    <h2 class="text-3xl font-extrabold"><span class="ul">Viettel gần bạn</span></h2>
+    <p class="mt-4 text-gray-600">Danh sách nhân sự hỗ trợ theo từng xã. Chọn xã của bạn hoặc bấm “Tìm Viettel gần tôi”.</p>
+    <div class="mt-6 flex flex-col sm:flex-row gap-3">
+      <button class="btn" onclick="locate()"><i data-lucide="locate-fixed" class="w-4 h-4"></i>Tìm Viettel gần tôi</button>
+      <select id="storeArea" class="inp sm:max-w-xs" onchange="renderStores(this.value)"></select>
+    </div>
+    <p id="locMsg" class="mt-3 text-sm text-gray-600"></p>
+    <div id="storeList" class="mt-4 grid md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+  </div></section>
+
+  <section id="news" class="py-14 bg-[#FFF0F3]"><div class="max-w-7xl mx-auto px-4">
+    <h2 class="text-3xl font-extrabold"><span class="ul">Tin chi nhánh</span></h2>
+    <div class="mt-8 max-w-3xl">
+      <article class="card overflow-hidden">
+        <div class="h-56 flex items-center justify-center text-white" style="background:linear-gradient(135deg,#EE0033,#111827)"><i data-lucide="radio-tower" class="w-16 h-16"></i></div>
+        <div class="p-5"><span class="text-xs text-[#EE0033] font-bold">12/12/2026 · Chuyển đổi số</span>
+          <h3 class="mt-1 text-xl font-bold">Viettel khu vực Lệ Thủy triển khai Tammi OA cho 7 xã trên địa bàn</h3>
+          <p class="mt-2 text-gray-600 text-sm">Viettel khu vực Lệ Thủy đã triển khai Tammi OA đến 7 xã trên địa bàn, giúp người dân tiếp cận thông tin và dịch vụ số thuận tiện, nhanh chóng hơn ngay tại địa phương.</p></div>
+      </article>
+    </div>
+    <h2 class="text-2xl font-extrabold mt-12"><span class="ul">Báo chí nói về chúng tôi</span></h2>
+    <div id="press" class="mt-6 grid sm:grid-cols-2 gap-4"></div>
+    <div class="text-center mt-8"><button class="btn btn-o">Xem tất cả tin<i data-lucide="arrow-right" class="w-4 h-4"></i></button></div>
+  </div></section>
+
+  <section id="tools" class="py-14"><div class="max-w-7xl mx-auto px-4">
+    <h2 class="text-3xl font-extrabold"><span class="ul">Tiện ích</span></h2>
+    <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+      <a class="card p-4 flex gap-3 items-center hover:border-[#EE0033]" onclick="go('home','contact')"><span class="ico"><i data-lucide="wallet"></i></span><b>Nạp tiền, thanh toán cước</b></a>
+      <a class="card p-4 flex gap-3 items-center hover:border-[#EE0033]" onclick="go('home','contact')"><span class="ico"><i data-lucide="wifi-off"></i></span><b>Báo sự cố mạng</b></a>
+      <a class="card p-4 flex gap-3 items-center hover:border-[#EE0033]" onclick="go('plans')"><span class="ico"><i data-lucide="search"></i></span><b>Tra cứu gói cước</b></a>
+      <a class="card p-4 flex gap-3 items-center hover:border-[#EE0033]" onclick="go('home','stores')"><span class="ico"><i data-lucide="map-pin"></i></span><b>Tìm điểm giao dịch</b></a>
+    </div>
+  </div></section>
+
+  <section id="contact" class="py-14 bg-[#F8F9FA]"><div class="max-w-7xl mx-auto px-4 grid lg:grid-cols-2 gap-10 items-start">
+    <div id="about">
+      <h2 class="text-3xl font-extrabold"><span class="ul">Nhận tư vấn</span></h2>
+      <p class="mt-6 text-gray-600">Hotline chính</p>
+      <a href="tel:0969773775" class="text-4xl sm:text-5xl font-extrabold text-[#EE0033]">0969 773 775</a>
+      <ul class="mt-6 space-y-3 font-medium">
+        <li class="flex gap-2"><i data-lucide="check-circle-2" class="text-[#EE0033]"></i>Tư vấn miễn phí</li>
+        <li class="flex gap-2"><i data-lucide="check-circle-2" class="text-[#EE0033]"></i>Nhân viên tại địa phương</li>
+        <li class="flex gap-2"><i data-lucide="check-circle-2" class="text-[#EE0033]"></i>Lắp đặt nhanh, hỗ trợ 24/7</li>
+      </ul>
+      <div class="mt-8 grid sm:grid-cols-2 gap-3">
+        <div class="card p-4"><p class="text-sm text-gray-600">Internet / Truyền hình</p><b class="text-xl text-[#EE0033]">1800 8168</b></div>
+        <div class="card p-4"><p class="text-sm text-gray-600">Mua máy</p><b class="text-xl text-[#EE0033]">1800 8123</b></div>
+      </div>
+    </div>
+    <form id="f" class="card p-6 shadow-lg space-y-4" novalidate onsubmit="return submitForm(event)">
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div><label class="text-sm font-semibold">Họ và tên *</label><input id="fn" class="inp mt-1" placeholder="Nguyễn Văn A"><p class="err" id="e-fn">Vui lòng nhập họ tên</p></div>
+        <div><label class="text-sm font-semibold">Số điện thoại *</label><input id="fp" class="inp mt-1" inputmode="tel" placeholder="09xx xxx xxx"><p class="err" id="e-fp">Số điện thoại gồm 10 chữ số, bắt đầu bằng 0</p></div>
+        <div><label class="text-sm font-semibold">Xã *</label><select id="fa" class="inp mt-1" onchange="fillWards()"></select><p class="err" id="e-fa">Vui lòng chọn xã</p></div>
+        <div><label class="text-sm font-semibold">Khu vực</label><select id="fw" class="inp mt-1" disabled><option>Chọn xã trước</option></select></div>
+        <div><label class="text-sm font-semibold">Bạn cần tư vấn về</label><select id="fs" class="inp mt-1" onchange="fillSpec()"></select></div>
+        <div><label class="text-sm font-semibold">Cụ thể là</label><select id="fx" class="inp mt-1"></select></div>
+      </div>
+      <div><label class="text-sm font-semibold">Ghi chú</label><textarea id="fnote" class="inp mt-1" rows="3" maxlength="500" oninput="cnt.textContent=this.value.length+'/500'"></textarea><p class="text-right text-xs text-gray-500" id="cnt">0/500</p></div>
+      <label class="flex gap-2 text-sm"><input type="checkbox" id="fc" class="mt-1 accent-[#EE0033]"><span>Tôi đồng ý với chính sách bảo mật dữ liệu cá nhân của Viettel.</span></label>
+      <p class="err" id="e-fc">Vui lòng đồng ý chính sách để tiếp tục</p>
+      <button class="btn w-full justify-center py-3" type="submit"><i data-lucide="send" class="w-4 h-4"></i>Gửi yêu cầu</button>
+      <p id="ok" class="hidden bg-[#FFF0F3] border border-[#EE0033] text-[#EE0033] rounded-xl p-3 text-sm font-medium"></p>
+    </form>
+  </div></section>
+</div>
+
+<!-- PLANS VIEW -->
+<div id="v-plans" class="view">
+  <div class="bg-[#FFF0F3] border-b border-[#FFE4E9]"><div class="max-w-7xl mx-auto px-4 py-8">
+    <nav class="text-sm text-gray-600"><a onclick="go('home')" class="hover:text-[#EE0033]">Trang chủ</a> › <b class="text-[#111827]">Sim, gói cước di động</b></nav>
+    <h1 class="mt-3 text-3xl md:text-4xl font-extrabold">Sim, gói cước di động</h1>
+  </div></div>
+  <div class="max-w-7xl mx-auto px-4 py-8">
+    <div id="tabs" class="flex flex-wrap gap-2"></div>
+    <div id="planGrid" class="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+  </div>
+</div>
+</main>
+
+<!-- FOOTER -->
+<footer class="bg-[#111827] text-gray-300 text-sm">
+  <div class="max-w-7xl mx-auto px-4 py-10 border-b border-gray-700">
+    <div class="font-extrabold text-white text-xl flex items-center gap-2"><i data-lucide="signal" class="text-[#EE0033]"></i>VIETTEL LỆ THỦY</div>
+    <p class="mt-2">Viettel Quảng Trị – Chi nhánh Tập đoàn Công nghiệp – Viễn thông Quân đội</p>
+    <p>Mã số doanh nghiệp: 0100109106-xxx (dữ liệu mẫu) · Trụ sở: Thị trấn Kiến Giang, huyện Lệ Thủy</p>
+  </div>
+  <div class="max-w-7xl mx-auto px-4 py-10 grid md:grid-cols-[2fr_1fr] gap-10 border-b border-gray-700">
+    <div><h4 class="text-white font-bold mb-4">Chăm sóc khách hàng</h4>
+      <div class="grid sm:grid-cols-2 gap-3">
+        <p>Di động trả trước <b class="text-white block">198</b></p><p>Di động trả sau <b class="text-white block">0969 773 775</b></p>
+        <p>Internet, truyền hình <b class="text-white block">18008168</b></p><p>Mua máy <b class="text-white block">18008123</b></p>
+        <p>Doanh nghiệp <b class="text-white block">18008000</b></p><p>Góp ý, khiếu nại <b class="text-white block">0362 416 888</b></p>
+      </div></div>
+    <div><h4 class="text-white font-bold mb-4">Thông tin</h4>
+      <ul class="space-y-2"><li>Giới thiệu</li><li>Liên hệ</li><li>Hỏi đáp</li><li>Hỗ trợ / báo sự cố</li><li>Chính sách dữ liệu cá nhân</li></ul></div>
+  </div>
+  <div class="max-w-7xl mx-auto px-4 py-6 flex flex-wrap gap-x-6 gap-y-2 text-gray-400">
+    <b class="text-white">Hệ sinh thái:</b><span>My Viettel</span><span>Viettel Money</span><span>Viettel++</span><span>Viettel Post</span><span>Viettel Solar</span><span>Zalo OA Viettel</span>
+  </div>
+</footer>
+
+<!-- FAB -->
+<div class="fixed right-4 z-40 flex flex-col items-end gap-3" style="bottom:calc(1rem + env(safe-area-inset-bottom,0px))">
+  <div id="fabMenu" class="hidden flex-col items-end gap-2">
+    <a href="tel:0969773775" class="btn"><i data-lucide="phone" class="w-4 h-4"></i>Gọi hotline</a>
+    <a onclick="go('home','contact');toggleFab()" class="btn"><i data-lucide="message-circle" class="w-4 h-4"></i>Chat tư vấn</a>
+  </div>
+  <button onclick="toggleFab()" id="fabBtn" class="w-14 h-14 rounded-full bg-[#EE0033] text-white shadow-xl flex items-center justify-center" aria-label="Liên hệ nhanh"><i data-lucide="message-circle" class="w-6 h-6"></i></button>
+</div>
+
+<!-- MODAL: consult + quiz -->
+<div id="modal" class="hidden fixed inset-0 z-[70] bg-black/50 items-center justify-center p-4">
+  <div class="bg-white rounded-2xl max-w-lg w-full p-6 relative max-h-[90vh] overflow-auto">
+    <button class="absolute right-4 top-4" onclick="closeModal()" aria-label="Đóng"><i data-lucide="x"></i></button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+const SVC=[
+["smartphone","Sim, gói cước di động","Sim số đẹp, gói 4G/5G data lớn, trả trước và trả sau.","Sim, gói cước"],
+["tv","Internet, truyền hình","Cáp quang tốc độ cao, wifi mesh và truyền hình số.","Internet, truyền hình"],
+["camera","Camera, nhà thông minh","Camera giám sát, khóa cửa, cảm biến cho gia đình.","Camera, nhà thông minh"],
+["tablet-smartphone","Điện thoại, thiết bị","Điện thoại chính hãng, trả góp 0%, phụ kiện.","Điện thoại, thiết bị"],
+["landmark","Chính quyền, trường học, y tế","Hồ sơ điện tử, học bạ số, quản lý khám chữa bệnh.","Chính quyền, trường học, y tế"],
+["briefcase","Doanh nghiệp, hộ kinh doanh","Hóa đơn điện tử, chữ ký số, tổng đài, phần mềm bán hàng.","Doanh nghiệp, hộ kinh doanh"],
+["package","Gửi hàng, chuyển phát","Chuyển phát nhanh nội huyện, liên tỉnh, thu hộ COD.","Gửi hàng, chuyển phát"],
+["sun","Xây nhà, điện mặt trời","Điện mặt trời mái nhà, giải pháp xây dựng trọn gói.","Xây nhà, điện mặt trời"]];
+const SPEC={
+"Sim, gói cước":["Đăng ký sim mới","Gói 5G","Gói ngày/tháng","Chuyển sang trả sau","Gói Dcom"],
+"Internet, truyền hình":["Lắp mới cáp quang","Nâng tốc độ","Truyền hình số","Wifi mesh"],
+"Camera, nhà thông minh":["Camera trong nhà","Camera ngoài trời","Khóa cửa thông minh"],
+"Điện thoại, thiết bị":["Điện thoại trả góp","Máy tính bảng","Phụ kiện"],
+"Chính quyền, trường học, y tế":["Chính quyền số","Trường học số","Y tế số"],
+"Doanh nghiệp, hộ kinh doanh":["Hóa đơn điện tử","Chữ ký số","Tổng đài","Phần mềm bán hàng"],
+"Gửi hàng, chuyển phát":["Gửi hàng nội huyện","Gửi hàng liên tỉnh","Thu hộ COD"],
+"Xây nhà, điện mặt trời":["Điện mặt trời mái nhà","Tư vấn xây dựng"]};
+const STAFF=`Trường Phú|Phú Hòa|Lê Thị Kim Anh|394250363
+Sen Ngư|Nam Tiến|Nguyễn Thị Ngọc Ánh|397793906
+Trường Phú|Phú Hòa|Nguyễn Thị Bường|976577859
+Lệ Thủy|Đại Phong|Trương Thị Hai|868630067
+Tân Mỹ|Bình Minh|Lê Thị Hảo|965750324
+Cam Hồng|Tân Hải|Trần Thị Hà|377508292
+Trường Phú|Long Thủy|Nguyễn Thị Thúy Hiền|332525645
+Sen Ngư|Thượng Nam|Nguyễn Thị Ngọc Hơn|931379099
+Lệ Thủy|Lộc Hạ|Nguyễn Thị Huệ|343039497
+Lệ Thủy|Xuân Giang|Nguyễn Thị Luyến|868630064
+Tân Mỹ|Tâm Hạ|Nguyễn Thị Hương Ly|329784789
+Lệ Thủy|Phan Xá|Trần Thị Hải Lý|345801891
+Cam Hồng|Đặng Lộc 2|Lê Thị Minh|977613411
+Tân Mỹ|Mỹ Hà|Nguyễn Thị Mừng|382382101
+Trường Phú|Phú Hòa|Võ Thị Nga|967285707
+Tân Mỹ|Mỹ Hà|Cao Thị Bích Ngọc|868630057
+Lệ Thủy|Thượng Giang|Ngô Thị Ngọc|866999303
+Lệ Thủy|Đại Phong|Đặng Thị Nhung|973531500
+Trường Phú|Phú Hòa|Hoàng Thị Nhung|355315159
+Lệ Thủy|Phú Thọ|Ngô Thị Oanh|989980337
+Cam Hồng|Thanh Mỹ|Lê Thị Phượng|977114882
+Lệ Thủy|Xuân Bồ|Trần Thị Phương Thảo|866030676
+Tân Mỹ|Bình Minh|Võ Thị Thịnh|968762365
+Lệ Thủy|Quy Hậu|Đỗ Thị Thủy|862440392
+Lệ Thủy|Phan Xá|Trần Thị Thủy|868630060
+Lệ Thủy|Phan Xá|Nguyễn Thị Hương Trang|987456025
+Tân Mỹ|Tân Hòa|Nguyễn Văn Trinh|868630075
+Sen Ngư|Tương Trợ|Đinh Thị Bạch Tuyết|977916138
+Cam Hồng|Thạch Thượng 1|Hoàng Thị Út|338302074
+Tân Mỹ|Tâm Hạ|Võ Thị Thắm|0988694151
+Lệ Ninh|Ninh Phước Thượng|Lê Ngọc Hoàng Giang|0327568686
+Lệ Thủy|An Xá|Đặng Thị Thắm|0337696369`.split("\n").map(l=>{const a=l.split("|");a[0]="Xã "+a[0];return a});
+const AREAS={};STAFF.forEach(s=>{const l=AREAS[s[0]]=AREAS[s[0]]||[];if(!l.includes(s[1]))l.push(s[1])});
+const tel=p=>p.startsWith("0")?p:"0"+p;
+const fmt=p=>{p=tel(p);return p.slice(0,4)+" "+p.slice(4,7)+" "+p.slice(7)};
+const STORE=["Cửa hàng Viettel Lệ Thủy","Số 25 đường Hùng Vương, TT Kiến Giang (địa chỉ mẫu)","0362 416 888"];
+const PLANS=[
+["5G135N","Gói 5G",135000,["8GB data tốc độ cao/ngày","Gọi nội mạng miễn phí","Gọi ngoại mạng 30 phút/cuộc"]],
+["5G150B","Gói 5G",150000,["10GB data/ngày","Miễn phí gọi nội mạng","TV360 cơ bản"]],
+["5G180B","Gói 5G",180000,["15GB data/ngày","1.500 phút gọi ngoại mạng","TV360 nâng cao"]],
+["MXH120","Gói chính",120000,["1GB data/ngày","Miễn phí data TikTok, Facebook, YouTube","Gọi nội mạng miễn phí"]],
+["V120B","Gói chính",120000,["60GB data/tháng","50 phút gọi ngoại mạng","Gọi nội mạng dưới 20 phút"]],
+["SD70","Gói tháng",70000,["30GB data/tháng","Gọi nội mạng dưới 10 phút"]],
+["ST30K","Gói ngày",30000,["5GB data/ngày","Hiệu lực 1 ngày, gia hạn tự động"]],
+["D60G","Gói Dcom",60000,["60GB data/tháng","Dành cho USB 4G, bộ phát wifi di động"]],
+["TS159","Trả sau",159000,["Data không giới hạn tốc độ cao","Gọi nội mạng miễn phí","Ưu đãi quốc tế"]]];
+const CYC={30:["1 tháng",1],90:["3 tháng",2.85],180:["6 tháng",5.6],360:["12 tháng",11]};
+const NEWS=[["12/12/2026","Học sinh Lệ Thủy làm quen học bạ số cùng Viettel"],["05/12/2026","Hơn 200 hộ kinh doanh đăng ký hóa đơn điện tử trong tháng 11"],["28/11/2026","Viettel hỗ trợ liên lạc cho vùng ngập lụt: miễn cước gọi, tặng data"]];
+const PRESS=[["Báo Quảng Trị","Viettel Lệ Thủy đưa chuyển đổi số về thôn xóm"],["Đài PT-TH Quảng Trị","5G phủ sóng giúp nông dân bán nông sản trực tuyến"],["Báo Nhân Dân","Hạ tầng số ven biển tạo đà phát triển du lịch Lệ Thủy"],["VnExpress","Camera thông minh hỗ trợ ngư dân giám sát tàu thuyền"]];
+const $=id=>document.getElementById(id);
+const money=n=>n.toLocaleString("vi-VN")+"đ";
+const opt=(a,ph)=>(ph?`<option value="">${ph}</option>`:"")+a.map(x=>`<option>${x}</option>`).join("");
+
+function icons(){lucide.createIcons()}
+function go(v,anchor){
+  document.querySelectorAll(".view").forEach(e=>e.classList.remove("on"));
+  $("v-"+v).classList.add("on");$("mega").classList.add("hidden");
+  setTimeout(()=>{if(anchor&&$(anchor))$(anchor).scrollIntoView();else window.scrollTo(0,0)},30);
+}
+function toggleMega(){$("mega").classList.toggle("hidden")}
+function toggleFab(){$("fabMenu").classList.toggle("hidden");$("fabMenu").classList.toggle("flex")}
+function pickService(name){
+  if(name==="Sim, gói cước"){go("plans");return}
+  go("home","contact");$("fs").value=name;fillSpec();
+}
+
+/* render static blocks */
+$("megaGrid").innerHTML=SVC.map(s=>`<a onclick="pickService('${s[3]}')" class="flex gap-3 p-3 rounded-xl hover:bg-[#FFF0F3]"><span class="ico"><i data-lucide="${s[0]}"></i></span><span><b class="block text-sm">${s[1]}</b><span class="text-xs text-gray-500">${s[2]}</span></span></a>`).join("");
+$("svcGrid").innerHTML=SVC.map(s=>`<div class="card p-5 hover:shadow-lg hover:border-[#EE0033] transition flex flex-col"><span class="ico"><i data-lucide="${s[0]}"></i></span><h3 class="mt-4 font-bold">${s[1]}</h3><p class="mt-1 text-sm text-gray-600 flex-1">${s[2]}</p><a onclick="pickService('${s[3]}')" class="mt-4 text-[#EE0033] font-semibold text-sm">Xem chi tiết →</a></div>`).join("");
+$("press").innerHTML=PRESS.map(p=>`<article class="card p-4"><span class="text-xs font-bold text-[#EE0033]">${p[0]}</span><h3 class="mt-1 font-semibold">${p[1]}</h3><a class="text-sm text-gray-500 mt-2 inline-block">Đọc bài viết →</a></article>`).join("");
+
+/* stores */
+$("storeArea").innerHTML=opt(Object.keys(AREAS),"Tất cả các xã");
+function renderStores(area,note){
+  const xs=area?[area]:Object.keys(AREAS);
+  $("storeList").innerHTML=`<div class="card p-4 border-2 border-[#111827] md:col-span-2 lg:col-span-3"><span class="text-xs font-bold text-[#EE0033]">CỬA HÀNG TRỰC TIẾP</span><b class="block">${STORE[0]}</b><p class="text-sm text-gray-600 mt-1">${STORE[1]}</p><a href="tel:${tel(STORE[2]).replace(/\s/g,"")}" class="text-sm font-semibold text-[#EE0033] mt-1 inline-flex gap-1.5"><i data-lucide="phone" class="w-4 h-4"></i>${STORE[2]}</a></div>`+xs.map(x=>{const L=STAFF.filter(s=>s[0]===x);return `<div class="md:col-span-2 lg:col-span-3 mt-4"><h3 class="font-bold text-lg flex items-center gap-2"><i data-lucide="map-pin" class="w-5 h-5 text-[#EE0033]"></i>${x} <span class="text-sm font-medium text-gray-500">(${L.length} nhân sự)</span></h3></div>`+L.map(s=>`<div class="card p-4 flex gap-3 items-center"><span class="ico"><i data-lucide="user-round"></i></span><div><b>${s[2]}</b><p class="text-xs text-gray-500">Khu vực: ${s[1]}</p><a href="tel:${tel(s[3])}" class="text-sm font-semibold text-[#EE0033]">${fmt(s[3])}</a></div></div>`).join("")}).join("");
+  $("locMsg").textContent=note||(area?`Hiển thị ${STAFF.filter(s=>s[0]===area).length} nhân sự tại ${area}.`:`Tất cả ${STAFF.length} nhân sự theo ${xs.length} xã.`);icons();
+}
+function locate(){
+  $("locMsg").textContent="Đang xin quyền định vị…";
+  const done=()=>{$("storeArea").value="Xã Lệ Thủy";renderStores("Xã Lệ Thủy","Đã xác định vị trí (mô phỏng): nhân sự gần bạn nhất tại Xã Lệ Thủy.")};
+  try{navigator.geolocation?navigator.geolocation.getCurrentPosition(done,done,{timeout:4000}):done()}catch(e){done()}
+}
+
+/* plans */
+let cat="Tất cả",cyc={};
+function renderPlans(){
+  const cats=["Tất cả",...new Set(PLANS.map(p=>p[1]))];
+  $("tabs").innerHTML=cats.map(c=>`<button class="pill ${c===cat?"on":""}" onclick="cat='${c}';renderPlans()">${c} (${c==="Tất cả"?PLANS.length:PLANS.filter(p=>p[1]===c).length})</button>`).join("");
+  $("planGrid").innerHTML=PLANS.filter(p=>cat==="Tất cả"||p[1]===cat).map(p=>{
+    const day=p[1]==="Gói ngày",c=cyc[p[0]]||30,price=Math.round(p[2]*(day?1:CYC[c][1])/1000)*1000;
+    return `<div class="card p-5 flex flex-col"><div class="flex justify-between items-start"><h3 class="text-2xl font-extrabold">${p[0]}</h3><span class="text-xs bg-[#FFF0F3] text-[#EE0033] rounded-full px-2 py-1 font-semibold">${p[1]}</span></div>
+    <ul class="mt-3 space-y-1.5 text-sm text-gray-600 flex-1">${p[3].map(x=>`<li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-[#EE0033] flex-none mt-0.5"></i>${x}</li>`).join("")}</ul>
+    <p class="mt-4 text-3xl font-extrabold text-[#EE0033]">${money(price)}<span class="text-sm font-medium text-gray-500">/${day?"ngày":c+" ngày"}</span></p>
+    ${day?"":`<div class="mt-3 flex flex-wrap gap-2">${Object.keys(CYC).filter(k=>k!=30).map(k=>`<button class="pill ${c==k?"on":""}" onclick="cyc['${p[0]}']=${c==k?30:k};renderPlans()">${CYC[k][0]}</button>`).join("")}</div>`}
+    <div class="mt-4 flex items-center justify-between"><button class="btn" onclick="consult('${p[0]}')">Nhận tư vấn</button><a class="text-sm font-semibold">Chi tiết</a></div></div>`}).join("");
+  icons();
+}
+function consult(code){go("home","contact");$("fs").value="Sim, gói cước";fillSpec();$("fnote").value="Tôi muốn tư vấn gói "+code;$("cnt").textContent=$("fnote").value.length+"/500"}
+
+/* form */
+$("fa").innerHTML=opt(Object.keys(AREAS),"Chọn xã");
+$("fs").innerHTML=opt(Object.keys(SPEC));
+function fillWards(){const a=$("fa").value;$("fw").disabled=!a;$("fw").innerHTML=a?opt(AREAS[a],"Chọn khu vực"):"<option>Chọn xã trước</option>"}
+function fillSpec(){$("fx").innerHTML=opt(SPEC[$("fs").value]||[])}
+fillSpec();
+function copyReq(b){
+  const t=window.REQ||"";
+  const ok=()=>{b.nextElementSibling.textContent="Đã sao chép nội dung. Hãy dán và gửi qua Tammi tới số 0969 773 775."};
+  try{navigator.clipboard.writeText(t).then(ok,ok)}catch(e){ok()}
+}
+function submitForm(e){
+  e.preventDefault();
+  const chk=(id,ok)=>{$("e-"+id).style.display=ok?"none":"block";return ok};
+  const r=[chk("fn",$("fn").value.trim().length>1),chk("fp",/^0\d{9}$/.test($("fp").value.replace(/\s/g,""))),chk("fa",!!$("fa").value),chk("fc",$("fc").checked)];
+  if(r.includes(false))return false;
+  const body=`Họ tên: ${$("fn").value.trim()}\nSĐT: ${$("fp").value}\nXã: ${$("fa").value}\nKhu vực: ${$("fw").value}\nNhu cầu: ${$("fs").value} – ${$("fx").value}\nGhi chú: ${$("fnote").value||"(không có)"}`;
+  window.REQ=body;
+  const nm=$("fn").value.trim().replace(/[<>&]/g,"");
+  $("ok").classList.remove("hidden");
+  $("ok").innerHTML=`<span class="block">Cảm ơn ${nm}! Yêu cầu của bạn đã sẵn sàng, hãy chọn kênh gửi:</span><span class="mt-3 flex flex-wrap gap-2"><a class="btn" href="mailto:Hoangson.agr@gmail.com?subject=${encodeURIComponent("Yêu cầu tư vấn Viettel Lệ Thủy")}&body=${encodeURIComponent(body)}"><i data-lucide="mail" class="w-4 h-4"></i>Gửi qua Email</a><button type="button" class="btn btn-o" onclick="copyReq(this)"><i data-lucide="copy" class="w-4 h-4"></i>Sao chép để gửi qua Tammi</button><span class="w-full text-xs text-gray-600">Email nhận: Hoangson.agr@gmail.com · Tammi: 0969 773 775</span></span>`;
+  icons();
+  $("f").reset();cnt.textContent="0/500";fillWards();fillSpec();return false;
+}
+
+/* modal + quiz */
+const Q=[["Bạn dùng điện thoại chủ yếu để làm gì?",["Gọi điện, nhắn tin, lướt mạng xã hội","Xem video, chơi game","Làm việc, học online"]],
+["Điện thoại của bạn có hỗ trợ 5G không?",["Có","Không","Chưa rõ"]],
+["Ngân sách mỗi tháng của bạn?",["Dưới 100.000đ","100.000 – 150.000đ","Trên 150.000đ"]]];
+let qi=0,ans=[];
+function openQuiz(){qi=0;ans=[];$("modal").classList.remove("hidden");$("modal").classList.add("flex");drawQ()}
+function closeModal(){$("modal").classList.add("hidden");$("modal").classList.remove("flex")}
+function drawQ(){
+  if(qi>=Q.length)return result();
+  $("modalBody").innerHTML=`<p class="text-sm text-[#EE0033] font-bold">Câu ${qi+1}/3</p><h3 class="text-xl font-bold mt-1">${Q[qi][0]}</h3><div class="mt-4 space-y-2">${Q[qi][1].map((o,i)=>`<button class="pill w-full text-left py-3 hover:border-[#EE0033]" onclick="ans.push(${i});qi++;drawQ()">${o}</button>`).join("")}</div>`;
+}
+function result(){
+  const [use,g5,bud]=ans;let code;
+  if(bud===0)code=use===0?"SD70":"MXH120";
+  else if(bud===1)code=g5===0?"5G135N":(use===0?"MXH120":"V120B");
+  else code=g5===0?"5G180B":"TS159";
+  const p=PLANS.find(x=>x[0]===code);
+  $("modalBody").innerHTML=`<p class="text-sm text-[#EE0033] font-bold">Gợi ý dành cho bạn</p><h3 class="text-3xl font-extrabold mt-1">${p[0]}</h3><p class="text-2xl font-extrabold text-[#EE0033]">${money(p[2])}<span class="text-sm text-gray-500 font-medium">/30 ngày</span></p><ul class="mt-3 text-sm text-gray-600 space-y-1">${p[3].map(x=>`<li>✓ ${x}</li>`).join("")}</ul><div class="mt-5 flex gap-2 flex-wrap"><button class="btn" onclick="closeModal();consult('${code}')">Nhận tư vấn</button><button class="btn btn-o" onclick="closeModal();cat='Tất cả';go('plans')">Xem tất cả gói</button></div>`;
+}
+$("modal").addEventListener("click",e=>{if(e.target===$("modal"))closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+renderStores("");renderPlans();icons();
+</script>
+</body>
+</html>
